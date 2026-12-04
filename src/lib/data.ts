@@ -46,7 +46,12 @@ const curatedMediaRules: Array<{ keywords: string[]; url: string; caption: strin
 
 export function curatedImageForText(text: string): DestinationImage | undefined {
   const normalized = text.toLowerCase();
-  const match = curatedMediaRules.find((rule) => rule.keywords.some((keyword) => normalized.includes(keyword)));
+  const match = curatedMediaRules.find((rule) =>
+    rule.keywords.some((keyword) => {
+      const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^\\p{L}\\p{N}])${escapedKeyword}($|[^\\p{L}\\p{N}])`, "u").test(normalized);
+    })
+  );
 
   if (!match) return undefined;
 

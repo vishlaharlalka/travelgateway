@@ -154,12 +154,8 @@ export default function ItineraryDetail() {
     : [{ url: destination.image, alt: destination.name, caption: `${destination.name} signature view` }];
   const itineraryVisuals = itineraryItems.map((item, index) => {
     return (
-      curatedImageForText(
-        `${item.title} ${item.description}`
-      ) ||
-      curatedImageForText(
-        `${destination.city || ""} ${destination.state || ""} ${destination.country} ${item.title}`
-      ) ||
+      curatedImageForText(item.title) ||
+      curatedImageForText(item.description) ||
       galleryImages[index % galleryImages.length] ||
       galleryImages[0]
     );
